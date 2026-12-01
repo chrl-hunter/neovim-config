@@ -2,6 +2,8 @@ return {
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		branch = "v3.x",
+		-- Load setup at startup so Neo-tree handles directories opened with nvim.
+		lazy = false,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
@@ -9,6 +11,7 @@ return {
 		},
 		opts = {
 			filesystem = {
+				hijack_netrw_behavior = "open_default",
 				follow_current_file = {
 					enabled = true,
 				},

@@ -60,9 +60,6 @@ vim.keymap.set("n", "<leader>j", "<cmd>bprevious<CR>")
 vim.keymap.set("n", "<leader>k", "<cmd>bnext<CR>")
 vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>")
 
--- File explorer
-vim.keymap.set("n", "<leader>e", "<cmd>Ex<CR>")
-
 -- Split
 vim.keymap.set("n", "<leader>v", "<cmd>vsplit<CR>")
 vim.keymap.set("n", "<leader>h", "<cmd>split<CR>")
@@ -77,6 +74,11 @@ vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize -2<CR>")
 -- Copy/Paste
 -- ============================================================
 
+-- Make user-installed clipboard tools available even if ~/.local/bin is not in PATH.
+local user_bin = vim.fn.expand("~/.local/bin")
+if vim.fn.isdirectory(user_bin) == 1 then
+	vim.env.PATH = user_bin .. ":" .. vim.env.PATH
+end
 vim.opt.clipboard = "unnamedplus"
 
 -- ============================================================
@@ -136,4 +138,6 @@ require("lazy").setup({
 	install = { colorscheme = { "habamax" } },
 	-- Check for plugin updates
 	checker = { enabled = false},
+	-- No configured plugin needs LuaRocks.
+	rocks = { enabled = false },
 })
