@@ -7,6 +7,13 @@ keymap("n", "<leader>W", "<cmd>wa<CR>", { desc = "Save all files" })
 keymap("n", "<leader>Q", "<cmd>qa<CR>", { desc = "Quit all" })
 keymap("n", "<leader>!", "<cmd>q!<CR>", { desc = "Force quit" })
 
+-- Toggle line numbers in the current window
+keymap("n", "<leader>un", function()
+    local enabled = not vim.wo.number
+    vim.wo.number = enabled
+    vim.wo.relativenumber = enabled
+end, { desc = "Toggle line numbers" })
+
 -- Clear search highlight
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight"} )
 

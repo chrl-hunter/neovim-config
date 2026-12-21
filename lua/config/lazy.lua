@@ -13,6 +13,9 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("flat-remix")
+
 require("lazy").setup({
 	{
 		"nvim-tree/nvim-tree.lua",
@@ -65,15 +68,6 @@ require("lazy").setup({
 	},
 
 	{
-		"folke/tokyonight.nvim",
-		lazy = false,
-		priority = 1000,
-		config = function()
-			vim.cmd.colorscheme("tokyonight-night")
-		end,
-	},
-
-	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
 		config = function()
@@ -110,10 +104,24 @@ require("lazy").setup({
 		config = function()
 			require("lualine").setup({
 				options = {
-					theme = "tokyonight",
+					theme = "auto",
 					icons_enabled = true,
 				},
 			})
 		end,
+	},
+
+	{
+		"nvim-telescope/telescope.nvim",
+		version = "*",
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+		},
+		keys = {
+			{ "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "Buscar archivos" },
+        	{ "<leader>sg", "<cmd>Telescope live_grep<cr>", desc = "Buscar texto" },
+        	{ "<leader>sb", "<cmd>Telescope buffers<cr>", desc = "Buscar buffers" },
+        	{ "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Buscar ayuda" },
+		},
 	},
 })

@@ -2,8 +2,9 @@ vim.g.user42 = "cperez-h"
 vim.g.mail42 = "cperez-h@student.42barcelona.com"
 vim.g.mapleader = " "
 
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.opt.number = false
+vim.opt.relativenumber = false
+vim.opt.numberwidth = 1
 
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
@@ -13,7 +14,7 @@ vim.opt.expandtab = false
 vim.opt.colorcolumn = "81"
 vim.opt.wrap = false
 vim.opt.scrolloff = 8
-vim.opt.signcolumn = "yes"
+vim.opt.signcolumn = "auto"
 
 vim.opt.termguicolors = true
 vim.api.nvim_create_autocmd("FileType", {
