@@ -18,6 +18,21 @@ vim.cmd.colorscheme("flat-remix")
 
 require("lazy").setup({
 	{
+		"github/copilot.vim",
+		branch = "release",
+		init = function()
+			vim.g.copilot_no_tab_map = true
+			vim.g.copilot_npx = false -- Use the server bundled with the locked plugin.
+			vim.keymap.set("i", "<C-j>", [[copilot#Accept("\<C-J>")]], {
+				expr = true,
+				replace_keycodes = false,
+				silent = true,
+				desc = "Accept Copilot suggestion",
+			})
+		end,
+	},
+
+	{
 		"nvim-tree/nvim-tree.lua",
 		dependencies = {
 			"nvim-tree/nvim-web-devicons",
